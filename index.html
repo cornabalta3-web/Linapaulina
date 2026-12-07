@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación para Paulina: Güemes</title>
+<style>
+  :root { --ink:#2b2320; --muted:#6e5f57; --accent:#ff5d3a; --pink:#ff3d7f; --card:rgba(255,255,255,.93); --line:#f0dcd0; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); padding:24px 16px; overflow-x:hidden;
+    background: linear-gradient(135deg, #ffd6a5, #ffadc4 50%, #ffc542); background-size:200% 200%; animation: shift 12s ease infinite; }
+  .float { position:fixed; bottom:-60px; font-size:2rem; pointer-events:none; opacity:.5; animation: rise linear infinite; }
+  .card { position:relative; z-index:1; width:100%; max-width:400px; background:var(--card); border-radius:26px; padding:26px 22px; box-shadow:0 18px 40px rgba(80,30,40,.25); text-align:center; }
+  .tag { display:inline-block; background:var(--pink); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:5px 12px; border-radius:999px; transform: rotate(-3deg); }
+  .hero { font-size:3.6rem; display:inline-block; margin:12px 0 2px; animation: bounce 1.6s ease-in-out infinite; }
+  h1 { font-size:1.6rem; margin:4px 0 8px; line-height:1.2; }
+  #typed { min-height:2.6em; font-size:1.05rem; line-height:1.5; margin:4px 0 16px; }
+  .caret { display:inline-block; width:2px; background:var(--ink); margin-left:2px; animation: blink 1s steps(2) infinite; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; text-align:left; }
+  .fields input { width:100%; padding:11px; border:2px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font-size:.92rem; font-family:inherit; }
+  .fields .full { grid-column:1 / -1; }
+  .brindis { width:100%; padding:17px; font-size:1.15rem; font-weight:800; border:0; border-radius:18px; background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; box-shadow:0 8px 0 #c93d20; transition: transform .08s, box-shadow .08s; }
+  .brindis:active { transform: translateY(6px); box-shadow:0 2px 0 #c93d20; }
+  .otros { display:flex; gap:8px; margin-top:10px; }
+  .otros button { flex:1; padding:11px; border-radius:12px; border:2px solid var(--line); background:#fff; color:var(--muted); font-weight:700; cursor:pointer; font-family:inherit; font-size:.88rem; }
+  #out { margin-top:14px; font-weight:700; min-height:1.5em; font-size:1.02rem; }
+  .pop { animation: pop .4s ease-out; }
+  .bit { position:fixed; top:-20px; width:10px; height:14px; border-radius:2px; pointer-events:none; animation: fall linear forwards; z-index:2; }
+  @keyframes shift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  @keyframes rise { from { transform: translateY(0) rotate(0); } to { transform: translateY(-110vh) rotate(360deg); } }
+  @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+  @keyframes blink { 50% { opacity:0; } }
+  @keyframes pop { from { transform: scale(.9); opacity:0; } to { transform: scale(1); opacity:1; } }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .bit { display:none; } }
+</style>
+</head>
+<body>
+<div id="floats" aria-hidden="true"></div>
+<main class="card">
+  <span class="tag">Oferta por tiempo limitado</span>
+  <div class="hero" aria-hidden="true">💘</div>
+  <h1>Paulina, tenés una cita conmigo</h1>
+  <div id="typed" aria-live="off"></div>
+
+  <div class="fields">
+    <div><input id="dia" type="text" value="Hoy" placeholder="¿Qué día? 📅"></div>
+    <div><input id="hora" type="text" value="19:30 aprox" placeholder="¿A qué hora? ⏰"></div>
+    <div class="full"><input id="lugar" type="text" value="Te paso a buscar" placeholder="¿Dónde nos vemos? 📍"></div>
+  </div>
+
+  <button class="brindis" id="brindis">🥂 ¡Obvio que sí!</button>
+  <div class="otros">
+    <button data-r="Dale, pensalo con un fernet 😏">Lo pienso 🤔</button>
+    <button data-r="Me rompiste el corazón, pero te perdono 💔">No puedo 💔</button>
+  </div>
+  <div id="out" aria-live="polite"></div>
+</main>
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dia = document.getElementById("dia");
+  const hora = document.getElementById("hora");
+  const lugar = document.getElementById("lugar");
+  const out = document.getElementById("out");
+  const typed = document.getElementById("typed");
+
+  const TEXTO = "Te prometo menos wifi del bar y más vos. ¿Güemes? 🍻";
+  if (reduce) { typed.textContent = TEXTO; } else {
+    let i = 0;
+    const cursor = document.createElement("span"); cursor.className = "caret";
+    typed.appendChild(cursor);
+    const t = setInterval(() => {
+      cursor.before(document.createTextNode(TEXTO[i]));
+      i++;
+      if (i >= TEXTO.length) clearInterval(t);
+    }, 35);
+  }
+
+  const floats = document.getElementById("floats");
+  if (!reduce) {
+    const emos = ["🍻","💘","🍕","🍿","✨","🥂"];
+    for (let i = 0; i < 10; i++) {
+      const s = document.createElement("span");
+      s.className = "float";
+      s.textContent = emos[i % emos.length];
+      s.style.left = (Math.random() * 96) + "vw";
+      s.style.animationDuration = (9 + Math.random() * 7) + "s";
+      s.style.animationDelay = (-Math.random() * 12) + "s";
+      floats.appendChild(s);
+    }
+  }
+
+  function cuando() {
+    const p = [];
+    if (dia.value.trim()) p.push(dia.value.trim());
+    if (hora.value.trim()) p.push("a las " + hora.value.trim());
+    if (lugar.value.trim()) p.push("en " + lugar.value.trim());
+    return p.length ? " · " + p.join(", ") : "";
+  }
+  function mostrar(texto) {
+    out.textContent = "";
+    void out.offsetWidth;
+    out.textContent = texto;
+    out.classList.remove("pop"); void out.offsetWidth; out.classList.add("pop");
+  }
+  function confeti() {
+    if (reduce) return;
+    const cols = ["#ff5d3a","#ffc542","#ff3d7f","#2e86ab","#4caf50"];
+    for (let i = 0; i < 70; i++) {
+      const b = document.createElement("span");
+      b.className = "bit";
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.background = cols[i % cols.length];
+      b.style.animationDuration = (1.8 + Math.random() * 1.6) + "s";
+      b.style.animationDelay = Math.random() * 0.4 + "s";
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 4000);
+    }
+  }
+  document.getElementById("brindis").addEventListener("click", () => {
+    mostrar("¡Sabía que me ibas a decir que sí! Nos vemos" + cuando() + " 🥂");
+    confeti();
+  });
+  document.querySelectorAll(".otros button").forEach(b => b.addEventListener("click", () => {
+    mostrar(b.dataset.r + cuando());
+  }));
+</script>
+</body>
+</html>
