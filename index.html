@@ -40,7 +40,7 @@
 <main class="card">
   <span class="tag">Misión oficial 🕵️</span>
   <div class="hero" aria-hidden="true">🕺</div>
-  <h1>Paulina, tenés misión: Güemes</h1>
+  <h1>Hola Lina (morocha)</h1>
   <div id="typed" aria-live="off"></div>
 
   <div class="fields">
@@ -64,7 +64,7 @@
   const out = document.getElementById("out");
   const typed = document.getElementById("typed");
 
-  const TEXTO = "Operativo Güemes: unos tragos, cero wifi del bar y mucho chamuyo. ¿Confirmás? 🍻";
+  const TEXTO = "¿Vamos a Güemes a tomar/comer algo?";
   if (reduce) { typed.textContent = TEXTO; } else {
     let i = 0;
     const cursor = document.createElement("span"); cursor.className = "caret";
@@ -118,7 +118,7 @@
     }
   }
   document.getElementById("brindis").addEventListener("click", () => {
-    mostrar("¡Misión aceptada! Nos vemos" + cuando() + " 🥂");
+    mostrar("¡Dale! Nos vemos" + cuando() + " 🥂");
     confeti();
   });
   document.querySelectorAll(".otros button").forEach(b => b.addEventListener("click", () => {
