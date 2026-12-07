@@ -38,9 +38,9 @@
 <body>
 <div id="floats" aria-hidden="true"></div>
 <main class="card">
-  <span class="tag">Oferta por tiempo limitado</span>
-  <div class="hero" aria-hidden="true">💘</div>
-  <h1>Paulina, tenés una cita conmigo</h1>
+  <span class="tag">Misión oficial 🕵️</span>
+  <div class="hero" aria-hidden="true">🕺</div>
+  <h1>Paulina, tenés misión: Güemes</h1>
   <div id="typed" aria-live="off"></div>
 
   <div class="fields">
@@ -49,10 +49,10 @@
     <div class="full"><input id="lugar" type="text" value="Te paso a buscar" placeholder="¿Dónde nos vemos? 📍"></div>
   </div>
 
-  <button class="brindis" id="brindis">🥂 ¡Obvio que sí!</button>
+  <button class="brindis" id="brindis">🥂 ¡Me sumo!</button>
   <div class="otros">
     <button data-r="Dale, pensalo con un fernet 😏">Lo pienso 🤔</button>
-    <button data-r="Me rompiste el corazón, pero te perdono 💔">No puedo 💔</button>
+    <button data-r="Misión rechazada. Te perdonamos igual 🙃">No puedo 🙃</button>
   </div>
   <div id="out" aria-live="polite"></div>
 </main>
@@ -64,7 +64,7 @@
   const out = document.getElementById("out");
   const typed = document.getElementById("typed");
 
-  const TEXTO = "Te prometo menos wifi del bar y más vos. ¿Güemes? 🍻";
+  const TEXTO = "Operativo Güemes: unos tragos, cero wifi del bar y mucho chamuyo. ¿Confirmás? 🍻";
   if (reduce) { typed.textContent = TEXTO; } else {
     let i = 0;
     const cursor = document.createElement("span"); cursor.className = "caret";
@@ -78,7 +78,7 @@
 
   const floats = document.getElementById("floats");
   if (!reduce) {
-    const emos = ["🍻","💘","🍕","🍿","✨","🥂"];
+    const emos = ["🍻","🕺","🍕","🍿","✨","🥂"];
     for (let i = 0; i < 10; i++) {
       const s = document.createElement("span");
       s.className = "float";
@@ -118,7 +118,7 @@
     }
   }
   document.getElementById("brindis").addEventListener("click", () => {
-    mostrar("¡Sabía que me ibas a decir que sí! Nos vemos" + cuando() + " 🥂");
+    mostrar("¡Misión aceptada! Nos vemos" + cuando() + " 🥂");
     confeti();
   });
   document.querySelectorAll(".otros button").forEach(b => b.addEventListener("click", () => {

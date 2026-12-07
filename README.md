@@ -1,27 +1,26 @@
-# Para Paulina 💘
+# Operativo Güemes 🕵️
 
-> Esto es un repo. Sí, un repo de código. Y sí, es para vos.
+Misión asignada a **Paulina**. Leé las instrucciones con atención.
 
-## Instrucciones para la cita
+## Qué hacer
 
-1. Leer el mensaje de arriba (ya lo hiciste, bien).
-2. Abrir el *issue* de hoy y reaccionar con 🎉 si venís.
-3. Si reaccionás con 🤔, el sistema te pedirá un trago para decidir (no es broma, sos vos la que decide).
-4. Si reaccionás con 👎, el sistema lo va a aceptar, pero va a llorar un poco 🥲.
+1. Reaccioná con 🎉 en el issue de abajo si aceptás la misión.
+2. Si necesitás pensarlo, reaccioná con 🤔 (se acepta, pero con fernet).
+3. Si reaccionás con 👎, la misión se cancela y queda registrada en el acta de sentimientos.
 
-## Estado del plan
+## Datos de la misión
 
 - Día: **hoy**
 - Hora: **19:30 aprox**
-- Dónde: **te paso a buscar**
-- Lugar final: **Güemes** 🍻
+- Operativo de recogida: **te paso a buscar**
+- Destino: **Güemes** 🍻
 
-## Cosas que no sabías de este repo
+## Datos curiosos
 
-- Tiene más commits que contactos de mi celular. (Más o menos, exageré.)
-- Tiene un solo archivo útil: `index.html`. El resto es decoración.
-- Si estás leyendo esto, el repo cumplió su misión.
+- Este repo tiene más commits que intentos de Balta por ser puntual. (Exagero, pero poquito.)
+- El único archivo importante es `index.html`. Todo lo demás es decoración.
+- Si llegaste hasta acá, la misión ya tiene más seguridad que una caja fuerte.
 
 ---
 
-*Hecho a mano, con ayuda de una IA que no sabe ni cuánto cobra un monotributista pero sí armar una página bonita.*
+*Armado con ayuda de una IA que sabe armar páginas, pero no sabe cuánto gasta un fernet en Güemes.*
